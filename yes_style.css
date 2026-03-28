@@ -1,0 +1,94 @@
+:root {
+    --bg-top: #fff7ec;
+    --bg-bottom: #ffd7e6;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --card-border: rgba(255, 120, 166, 0.24);
+    --text-main: #6b2240;
+    --text-soft: #8b5470;
+    --accent-strong: #de2f6c;
+    --shadow: 0 24px 60px rgba(173, 55, 100, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.86), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(255, 179, 202, 0.44), transparent 25%),
+        linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+}
+
+.container {
+    width: min(100%, 720px);
+    padding: clamp(28px, 5vw, 42px);
+    border-radius: 32px;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+}
+
+.header_text {
+    margin: 0;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    line-height: 1.08;
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.support_text {
+    margin: 16px auto 0;
+    max-width: 34rem;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.gif_container {
+    margin-top: 28px;
+}
+
+.gif_container img {
+    display: block;
+    width: min(100%, 420px);
+    margin: 0 auto;
+    height: auto;
+    border-radius: 24px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .container {
+        border-radius: 28px;
+        padding: 24px 18px 28px;
+    }
+
+    .support_text {
+        font-size: 0.98rem;
+    }
+}

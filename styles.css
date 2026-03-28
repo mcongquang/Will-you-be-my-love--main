@@ -1,0 +1,385 @@
+:root {
+    --bg-top: #fff6e8;
+    --bg-bottom: #ffd6e5;
+    --card-bg: rgba(255, 255, 255, 0.88);
+    --card-border: rgba(255, 120, 166, 0.24);
+    --text-main: #6b2240;
+    --text-soft: #8b5470;
+    --accent: #f25287;
+    --accent-strong: #de2f6c;
+    --focus-ring: rgba(91, 148, 255, 0.42);
+    --shadow: 0 24px 60px rgba(173, 55, 100, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.85), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 179, 202, 0.46), transparent 24%),
+        linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+    overflow-x: hidden;
+}
+
+.page-shell {
+    width: min(100%, 760px);
+}
+
+.container {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 42px);
+    border-radius: 32px;
+    text-align: center;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 4vw, 3.9rem);
+    line-height: 1.08;
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.subtitle {
+    margin: 16px auto 0;
+    max-width: 34rem;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.status-message {
+    margin: 18px auto 0;
+    min-height: 3.5rem;
+    max-width: 32rem;
+    padding: 14px 18px;
+    border-radius: 18px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--accent-strong);
+    background: rgba(255, 241, 245, 0.96);
+    border: 1px solid rgba(255, 120, 166, 0.2);
+}
+
+.button-arena {
+    position: relative;
+    min-height: 94px;
+    margin-top: 26px;
+}
+
+.button-arena[data-phase="runaway"] {
+    min-height: clamp(210px, 42vw, 250px);
+}
+
+.buttons {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    min-height: inherit;
+}
+
+.button-arena[data-phase="runaway"] .buttons {
+    display: block;
+    height: 100%;
+}
+
+.yes-button,
+.no-button {
+    position: relative;
+    min-width: 126px;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        left 0.24s ease,
+        top 0.24s ease,
+        box-shadow 0.24s ease,
+        opacity 0.2s ease;
+}
+
+.yes-button {
+    --yes-scale: 1;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7aa7, var(--accent-strong));
+    box-shadow: 0 18px 30px rgba(222, 47, 108, 0.26);
+    transform: var(--yes-translate, translateX(0)) scale(var(--yes-scale));
+}
+
+.yes-button::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    border: 2px solid rgba(242, 82, 135, 0.25);
+    opacity: 0;
+}
+
+.yes-button.is-pulsing::after {
+    animation: pulse-ring 1.35s ease-out infinite;
+}
+
+.no-button {
+    color: #b03f67;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 14px 26px rgba(173, 55, 100, 0.12);
+}
+
+.button-arena[data-phase="runaway"] .yes-button {
+    --yes-translate: translateX(-50%);
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+}
+
+.button-arena[data-phase="runaway"] .no-button {
+    position: absolute;
+    left: 50%;
+    top: 28%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+}
+
+.yes-button:hover:not(:disabled),
+.yes-button:focus-visible:not(:disabled),
+.no-button:hover:not(:disabled),
+.no-button:focus-visible:not(:disabled) {
+    box-shadow: 0 18px 32px rgba(173, 55, 100, 0.2);
+}
+
+.yes-button:focus-visible,
+.no-button:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 4px var(--focus-ring),
+        0 18px 32px rgba(173, 55, 100, 0.2);
+}
+
+.yes-button:disabled,
+.no-button:disabled {
+    opacity: 0.86;
+    cursor: not-allowed;
+}
+
+.gif_container {
+    margin-top: 28px;
+}
+
+.gif_container img {
+    display: block;
+    width: min(100%, 330px);
+    margin: 0 auto;
+    height: auto;
+    border-radius: 24px;
+}
+
+.celebration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.celebration span {
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+    width: 12px;
+    height: 18px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.7);
+}
+
+.celebration span:nth-child(1) { background: #ff6b96; }
+.celebration span:nth-child(2) { background: #ff9d5b; }
+.celebration span:nth-child(3) { background: #ffd166; }
+.celebration span:nth-child(4) { background: #7bdff2; }
+.celebration span:nth-child(5) { background: #c792ff; }
+.celebration span:nth-child(6) { background: #8ce99a; }
+.celebration span:nth-child(7) { background: #ff6b96; }
+.celebration span:nth-child(8) { background: #ffd166; }
+
+body.is-celebrating .container {
+    animation: card-pop 0.55s ease forwards;
+}
+
+body.is-celebrating .celebration span:nth-child(1) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    --tx: -175px;
+    --ty: -175px;
+    --rot: -110deg;
+}
+
+body.is-celebrating .celebration span:nth-child(2) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    animation-delay: 0.02s;
+    --tx: -110px;
+    --ty: -205px;
+    --rot: -70deg;
+}
+
+body.is-celebrating .celebration span:nth-child(3) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    animation-delay: 0.04s;
+    --tx: -32px;
+    --ty: -220px;
+    --rot: -18deg;
+}
+
+body.is-celebrating .celebration span:nth-child(4) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    animation-delay: 0.06s;
+    --tx: 40px;
+    --ty: -220px;
+    --rot: 20deg;
+}
+
+body.is-celebrating .celebration span:nth-child(5) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    animation-delay: 0.08s;
+    --tx: 110px;
+    --ty: -198px;
+    --rot: 62deg;
+}
+
+body.is-celebrating .celebration span:nth-child(6) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    animation-delay: 0.1s;
+    --tx: 172px;
+    --ty: -170px;
+    --rot: 102deg;
+}
+
+body.is-celebrating .celebration span:nth-child(7) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    animation-delay: 0.12s;
+    --tx: -88px;
+    --ty: -140px;
+    --rot: -52deg;
+}
+
+body.is-celebrating .celebration span:nth-child(8) {
+    animation: confetti-burst 0.65s ease-out forwards;
+    animation-delay: 0.14s;
+    --tx: 84px;
+    --ty: -138px;
+    --rot: 68deg;
+}
+
+@keyframes pulse-ring {
+    0% {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    40% {
+        opacity: 0.48;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes card-pop {
+    0% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.03);
+    }
+    100% {
+        transform: scale(1.01);
+    }
+}
+
+@keyframes confetti-burst {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0) rotate(0deg) scale(0.7);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), var(--ty)) rotate(var(--rot)) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .container {
+        border-radius: 28px;
+        padding: 24px 18px 28px;
+    }
+
+    .subtitle,
+    .status-message {
+        font-size: 0.98rem;
+    }
+
+    .yes-button,
+    .no-button {
+        min-width: 118px;
+        padding: 13px 20px;
+    }
+
+    .button-arena[data-phase="runaway"] {
+        min-height: 226px;
+    }
+
+    .button-arena[data-phase="runaway"] .yes-button {
+        bottom: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .yes-button,
+    .no-button,
+    .button-arena,
+    .container {
+        transition: none;
+        animation: none;
+    }
+
+    .yes-button::after,
+    body.is-celebrating .container,
+    body.is-celebrating .celebration span {
+        animation: none;
+    }
+}
